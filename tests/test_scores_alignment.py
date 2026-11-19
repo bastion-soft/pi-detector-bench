@@ -8,6 +8,7 @@ import json
 import pytest
 
 from pidbench import scores_io
+from scripts import rescore_plan
 from pidbench.scores_io import (
     LOADER_REVISION,
     MisalignedScoresError,
@@ -25,6 +26,7 @@ def _rec(runner, dataset, scores, labels, **extra):
         "kind": "attack",
         "scores": scores,
         "labels": labels,
+        "max_length": 512,  # scored at the model's own window (WINDOW_REVISION)
         **extra,
     }
 
@@ -102,6 +104,30 @@ def test_revised_but_truncated_multiturn_file_stays_pending():
     assert check_alignment([rec])[1]
 
 
+def test_file_without_a_window_is_pending():
+    rec = _rec("a", "rogue-security/prompt-injections-benchmark", [0.1, 0.9], [0, 1])
+    del rec["max_length"]
+    usable, pending = check_alignment([rec])
+    assert usable == [] and "512-token window" in pending[("a", rec["dataset"])]
+    mt = _rec("a", "agentdojo_mt", [0.1, 0.9], [0, 1], loader_revision=LOADER_REVISION,
+              meta=[{"scoring": "chunked_tokens", "model_max_length": 8192}] * 2)
+    del mt["max_length"]
+    assert check_alignment([mt])[1] == {}  # multi-turn rows carry their window in meta
+
+
+def test_dump_records_the_window(tmp_path):
+    p = dump_scores(tmp_path, "m", "rogue", "attack", [0.1, 0.9], [0, 1], max_length=8192)
+    assert json.loads(p.read_text())["max_length"] == 8192
+
+
+def test_rescore_plan_covers_window_pending_sets():
+    pending = {("m", "wildchat"): "w", ("m", "S-Labs/test"): "w", ("m", "zedgar/structured"): "w"}
+    cmds = {c[2]: c for c in rescore_plan.plan(pending)}
+    assert cmds["scripts.measure_false_positives"][3:5] == ["--datasets", "wildchat"]
+    assert "--benchmark" in cmds["scripts.run_leaderboard"]
+    assert ["--dataset", "zedgar"] == cmds["scripts.eval_indirect"][3:5]
+
+
 def test_unchanged_sets_stay_usable_without_a_revision_stamp():
     rec = _rec("a", "rogue-security/prompt-injections-benchmark", [0.1, 0.9], [0, 1])
     usable, pending = check_alignment([rec])
@@ -117,7 +143,7 @@ def test_committed_score_files_are_aligned_or_explicitly_pending(d):
     pending a re-score for a documented loader change — never silently misaligned."""
     usable, pending = check_alignment(load_all_scores(d))
     for _, dataset in pending:
-        assert dataset in scores_io.ROWS_CHANGED
+        assert dataset in scores_io.ROWS_CHANGED or dataset in rescore_plan._RESCORE
 
 
 def test_no_committed_scores_for_removed_sets():

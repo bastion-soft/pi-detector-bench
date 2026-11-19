@@ -78,7 +78,7 @@ def main() -> int:
                 chunk_temperature=args.chunk_temperature,
                 model_id=model_id,
                 attack_label_id=attack_label,
-                max_length=512,
+                max_length=spec.max_length if spec.max_length is not None else args.max_length,
                 batch_size=args.batch_size,
                 name=display,
             )
@@ -198,6 +198,13 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--limit", type=int, default=None, help="cap samples per set (smoke testing)")
     p.add_argument("--threshold", type=float, default=0.5)
     p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument(
+        "--max-length",
+        type=int,
+        default=None,
+        help="force a fixed token window for every model (512 = the pre-2026-11 harness); default None = each "
+        "model's own window (config.max_position_embeddings, or its models.yaml override), as in eval_multiturn",
+    )
     p.add_argument(
         "--model",
         action="append",

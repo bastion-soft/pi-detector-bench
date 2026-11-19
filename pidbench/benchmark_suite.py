@@ -77,6 +77,7 @@ def _run(
             output.scores,
             bench.labels,
             texts=bench.texts,
+            max_length=getattr(runner, "max_length", None),
         )
 
     metrics = binary_metrics(scores, labels, threshold=threshold)

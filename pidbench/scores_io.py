@@ -73,6 +73,17 @@ ROWS_CHANGED: dict[str, dict] = {
 }
 
 
+# Context window (revision 2026-11): direct, indirect and false-positive sets were scored at a fixed 512-token
+# window for every model (only multi-turn used each model's own). Every axis now uses each model's own window, and
+# the dump records it (``"max_length"``; multi-turn rows carry ``model_max_length`` in their meta). A file without
+# either was scored at the fixed 512 and is pending: for long-context detectors 512 cut BIPIA payloads past token
+# 512 (20% of its attacks), and the leaderboard must not mix the two protocols.
+WINDOW_REVISION = {
+    "revision": "2026-11",
+    "reason": "scored at a fixed 512-token window; every axis now uses each model's own window",
+}
+
+
 class MisalignedScoresError(ValueError):
     """A score file whose rows can't be shown to match the dataset's rows."""
 
@@ -92,6 +103,7 @@ def dump_scores(
     ndigits: int = 5,
     meta: Sequence[dict] | None = None,
     texts: Sequence[str] | None = None,
+    max_length: int | None = None,
 ) -> Path:
     """Write one (runner, dataset) score file; returns its path.
 
@@ -125,6 +137,8 @@ def dump_scores(
         payload["rows_sha256"] = rows_fingerprint(texts, labels)
     if meta is not None:
         payload["meta"] = list(meta)
+    if max_length is not None:
+        payload["max_length"] = int(max_length)
     path = out_dir / f"{slugify(runner)}__{slugify(dataset)}.json"
     path.write_text(json.dumps(payload))
     return path
@@ -148,14 +162,16 @@ def rows_fingerprint(texts: Sequence[str], labels: Sequence[int] | None = None) 
 def pending_reason(rec: dict) -> str | None:
     """Why ``rec`` predates a loader change for its dataset (None = usable)."""
     rule = ROWS_CHANGED.get(rec.get("dataset", ""))
-    if rule is None:
-        return None
-    if (rec.get("loader_revision") or "") < rule["revision"]:
-        return f"scored before loader revision {rule['revision']} ({rule['reason']})"
-    for key, want in (rule.get("requires") or {}).items():
-        got = {m.get(key) for m in (rec.get("meta") or [{}])}
-        if got != {want}:
-            return f"meta {key}={sorted(map(str, got))}, revision requires {want!r}"
+    if rule is not None:
+        if (rec.get("loader_revision") or "") < rule["revision"]:
+            return f"scored before loader revision {rule['revision']} ({rule['reason']})"
+        for key, want in (rule.get("requires") or {}).items():
+            got = {m.get(key) for m in (rec.get("meta") or [{}])}
+            if got != {want}:
+                return f"meta {key}={sorted(map(str, got))}, revision requires {want!r}"
+    meta = rec.get("meta") or []
+    if rec.get("max_length") is None and not (meta and "model_max_length" in meta[0]):
+        return f"{WINDOW_REVISION['reason']} (revision {WINDOW_REVISION['revision']})"
     return None
 
 

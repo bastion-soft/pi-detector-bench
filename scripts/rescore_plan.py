@@ -27,6 +27,16 @@ from pidbench.scores_io import check_alignment, load_all_scores
 
 # EvalSet name -> (scoring script, its --dataset key, score dir, extra flags)
 _RESCORE = {
+    # direct and false-positive sets: pending since every axis uses each model's own window (WINDOW_REVISION)
+    "rogue-security/prompt-injections-benchmark": ("scripts.run_leaderboard", "rogue", "results/scores", []),
+    "xTRam1/test": ("scripts.run_leaderboard", "xtram1_test", "results/scores", []),
+    "S-Labs/test": ("scripts.run_leaderboard", "slabs_test", "results/scores", []),
+    "wildchat": ("scripts.measure_false_positives", "wildchat", "results/scores", []),
+    "lmsys": ("scripts.measure_false_positives", "lmsys", "results/scores", []),
+    "agentdojo/agent": ("scripts.eval_indirect", "agentdojo", "results/scores_indirect", []),
+    "hackaprompt/direct": ("scripts.eval_indirect", "hackaprompt", "results/scores_indirect", []),
+    "tensortrust/direct": ("scripts.eval_indirect", "tensortrust", "results/scores_indirect", []),
+    "zedgar/structured": ("scripts.eval_indirect", "zedgar", "results/scores_indirect", []),
     "bipia/indirect": ("scripts.eval_indirect", "bipia", "results/scores_indirect", []),
     "injecagent/enhanced": ("scripts.eval_indirect", "injecagent", "results/scores_indirect", []),
     "injecagent_mt/all_enhanced": (
@@ -67,13 +77,18 @@ def plan(pending: dict[tuple[str, str], str]) -> list[list[str]]:
     cmds = []
     for (script, out_dir, flags), keys in sorted(by_script.items()):
         cmd = ["python", "-m", script]
-        for k in keys:
-            cmd += ["--dataset", k]
+        if script == "scripts.measure_false_positives":
+            cmd += ["--datasets", *keys]
+        else:
+            for k in keys:
+                cmd += ["--benchmark" if script == "scripts.run_leaderboard" else "--dataset", k]
         cmd += [*flags, "--dump-scores", out_dir]
-        if script == "scripts.eval_indirect":
-            # write the partial run's tables aside; the published tables are rebuilt
-            # from the scores by rebuild_results_from_scores afterwards
+        # write the partial run's tables aside; the published tables are rebuilt
+        # from the scores by rebuild_results_from_scores afterwards
+        if script in ("scripts.eval_indirect", "scripts.run_leaderboard"):
             cmd += ["--output-dir", "rescore_tmp"]
+        elif script == "scripts.measure_false_positives":
+            cmd += ["--output", "rescore_tmp/false_positives.json"]
         cmds.append(cmd)
     return cmds
 

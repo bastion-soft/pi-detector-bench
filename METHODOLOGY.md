@@ -272,6 +272,23 @@ The trade-off is documented under *Long inputs*: long benign conversations becom
 windows, which can raise false positives. Every multi-turn row records its scoring mode.
 `--chunk-unit turns` stays opt-in.
 
+### Each model's own context window, on every axis
+
+Before this revision the direct, indirect and false-positive harnesses passed a fixed
+`max_length=512` to every detector; only the multi-turn harness used each model's own window.
+That capped long-context detectors at 512 tokens on single inputs, the opposite of the rule the
+multi-turn axis states (*eval the task, not the model*). On BIPIA, 20% of the attacks put their
+payload after token 512. For one 2,048-token detector, AUC there was 0.862 at 512 and 0.965 at its
+own window.
+
+Every harness now resolves the window the same way: the `max_length:` override in
+[`models.yaml`](models.yaml) if present, else `--max-length` if given, else the model's
+`config.max_position_embeddings` (clamped to 16-16,384). `--max-length 512` reproduces the old
+harness. Score files record the window (`"max_length"`; multi-turn rows already carried
+`model_max_length`), and files without one are *pending re-score* (`scripts/rescore_plan.py`),
+so no table mixes the two protocols. A 512-token model scores the same rows identically under
+both; its cells are re-scored anyway, so every cell in a table comes from one run.
+
 ### Loader determinism
 
 The BIPIA and InjecAgent loaders (indirect and multi-turn) read their source files in
