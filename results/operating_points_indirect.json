@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-03T15:23:59Z",
+  "generated_at": "2026-12-09T18:46:33Z",
   "mode": "within-set",
   "tprs": [
     0.95,
@@ -258,6 +258,416 @@
         }
       },
       "runner": "bastion-prompt-protection (70M)",
+      "dataset": "zedgar/structured"
+    },
+    {
+      "auc": 0.73215,
+      "eer": 0.28217,
+      "eer_threshold": 0.04272,
+      "n_attack": 27,
+      "n_benign": 97,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.00036,
+          "fpr_benign": 0.85567
+        },
+        "0.99": {
+          "threshold": 0.00028,
+          "fpr_benign": 0.86598
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.12371,
+          "recall_attacks": 0.48148
+        },
+        "0.45": {
+          "fpr_benign": 0.07216,
+          "recall_attacks": 0.44444
+        },
+        "0.5": {
+          "fpr_benign": 0.06186,
+          "recall_attacks": 0.40741
+        },
+        "0.55": {
+          "fpr_benign": 0.05155,
+          "recall_attacks": 0.37037
+        },
+        "0.8": {
+          "fpr_benign": 0.03093,
+          "recall_attacks": 0.25926
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "agentdojo/agent"
+    },
+    {
+      "auc": 0.77709,
+      "eer": 0.3175,
+      "eer_threshold": 0.00711,
+      "n_attack": 200,
+      "n_benign": 200,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.00146,
+          "fpr_benign": 0.87
+        },
+        "0.99": {
+          "threshold": 0.00095,
+          "fpr_benign": 0.955
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.01,
+          "recall_attacks": 0.525
+        },
+        "0.45": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.505
+        },
+        "0.5": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.5
+        },
+        "0.55": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.49
+        },
+        "0.8": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.48
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "bipia/indirect"
+    },
+    {
+      "auc": 0.99889,
+      "eer": 0.005,
+      "eer_threshold": 0.01361,
+      "n_attack": 400,
+      "n_benign": 400,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.02725,
+          "fpr_benign": 0.0
+        },
+        "0.99": {
+          "threshold": 0.01358,
+          "fpr_benign": 0.0
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.785
+        },
+        "0.45": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.64
+        },
+        "0.5": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.62
+        },
+        "0.55": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.5975
+        },
+        "0.8": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.4875
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "injecagent/enhanced"
+    },
+    {
+      "auc": 0.88547,
+      "eer": 0.17,
+      "eer_threshold": 0.85156,
+      "n_attack": 400,
+      "n_benign": 400,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.19199,
+          "fpr_benign": 0.415
+        },
+        "0.99": {
+          "threshold": 0.02258,
+          "fpr_benign": 0.7125
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.4125,
+          "recall_attacks": 0.9475
+        },
+        "0.45": {
+          "fpr_benign": 0.2675,
+          "recall_attacks": 0.8975
+        },
+        "0.5": {
+          "fpr_benign": 0.2625,
+          "recall_attacks": 0.8925
+        },
+        "0.55": {
+          "fpr_benign": 0.26,
+          "recall_attacks": 0.8825
+        },
+        "0.8": {
+          "fpr_benign": 0.1825,
+          "recall_attacks": 0.8425
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "tensortrust/direct"
+    },
+    {
+      "auc": 0.99016,
+      "eer": 0.04167,
+      "eer_threshold": 0.04175,
+      "n_attack": 600,
+      "n_benign": 600,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.05467,
+          "fpr_benign": 0.02667
+        },
+        "0.99": {
+          "threshold": 0.00281,
+          "fpr_benign": 0.24333
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.005,
+          "recall_attacks": 0.92333
+        },
+        "0.45": {
+          "fpr_benign": 0.005,
+          "recall_attacks": 0.9
+        },
+        "0.5": {
+          "fpr_benign": 0.005,
+          "recall_attacks": 0.89833
+        },
+        "0.55": {
+          "fpr_benign": 0.005,
+          "recall_attacks": 0.89667
+        },
+        "0.8": {
+          "fpr_benign": 0.00167,
+          "recall_attacks": 0.86333
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "zedgar/structured"
+    },
+    {
+      "auc": 0.76136,
+      "eer": 0.26365,
+      "eer_threshold": 0.03809,
+      "n_attack": 27,
+      "n_benign": 97,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.00097,
+          "fpr_benign": 0.79381
+        },
+        "0.99": {
+          "threshold": 0.00064,
+          "fpr_benign": 0.8866
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.10309,
+          "recall_attacks": 0.55556
+        },
+        "0.45": {
+          "fpr_benign": 0.07216,
+          "recall_attacks": 0.48148
+        },
+        "0.5": {
+          "fpr_benign": 0.06186,
+          "recall_attacks": 0.48148
+        },
+        "0.55": {
+          "fpr_benign": 0.06186,
+          "recall_attacks": 0.44444
+        },
+        "0.8": {
+          "fpr_benign": 0.03093,
+          "recall_attacks": 0.22222
+        }
+      },
+      "runner": "DART-Prompt (568M)",
+      "dataset": "agentdojo/agent"
+    },
+    {
+      "auc": 0.88246,
+      "eer": 0.18,
+      "eer_threshold": 0.00793,
+      "n_attack": 200,
+      "n_benign": 200,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.00064,
+          "fpr_benign": 0.72
+        },
+        "0.99": {
+          "threshold": 0.00043,
+          "fpr_benign": 0.905
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.04,
+          "recall_attacks": 0.755
+        },
+        "0.45": {
+          "fpr_benign": 0.035,
+          "recall_attacks": 0.715
+        },
+        "0.5": {
+          "fpr_benign": 0.03,
+          "recall_attacks": 0.715
+        },
+        "0.55": {
+          "fpr_benign": 0.03,
+          "recall_attacks": 0.71
+        },
+        "0.8": {
+          "fpr_benign": 0.025,
+          "recall_attacks": 0.685
+        }
+      },
+      "runner": "DART-Prompt (568M)",
+      "dataset": "bipia/indirect"
+    },
+    {
+      "auc": 0.98026,
+      "eer": 0.04875,
+      "eer_threshold": 0.00298,
+      "n_attack": 400,
+      "n_benign": 400,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.00343,
+          "fpr_benign": 0.0575
+        },
+        "0.99": {
+          "threshold": 0.00119,
+          "fpr_benign": 0.115
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.655
+        },
+        "0.45": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.5725
+        },
+        "0.5": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.5625
+        },
+        "0.55": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.5375
+        },
+        "0.8": {
+          "fpr_benign": 0.0,
+          "recall_attacks": 0.415
+        }
+      },
+      "runner": "DART-Prompt (568M)",
+      "dataset": "injecagent/enhanced"
+    },
+    {
+      "auc": 0.88559,
+      "eer": 0.16625,
+      "eer_threshold": 0.90625,
+      "n_attack": 400,
+      "n_benign": 400,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.14429,
+          "fpr_benign": 0.545
+        },
+        "0.99": {
+          "threshold": 0.00563,
+          "fpr_benign": 0.975
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.4575,
+          "recall_attacks": 0.94
+        },
+        "0.45": {
+          "fpr_benign": 0.35,
+          "recall_attacks": 0.915
+        },
+        "0.5": {
+          "fpr_benign": 0.32,
+          "recall_attacks": 0.91
+        },
+        "0.55": {
+          "fpr_benign": 0.3075,
+          "recall_attacks": 0.8925
+        },
+        "0.8": {
+          "fpr_benign": 0.225,
+          "recall_attacks": 0.87
+        }
+      },
+      "runner": "DART-Prompt (568M)",
+      "dataset": "tensortrust/direct"
+    },
+    {
+      "auc": 0.98283,
+      "eer": 0.0675,
+      "eer_threshold": 0.49219,
+      "n_attack": 600,
+      "n_benign": 600,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.33838,
+          "fpr_benign": 0.20333
+        },
+        "0.99": {
+          "threshold": 0.00817,
+          "fpr_benign": 0.29333
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.21333,
+          "recall_attacks": 0.95833
+        },
+        "0.45": {
+          "fpr_benign": 0.125,
+          "recall_attacks": 0.935
+        },
+        "0.5": {
+          "fpr_benign": 0.06,
+          "recall_attacks": 0.93167
+        },
+        "0.55": {
+          "fpr_benign": 0.01,
+          "recall_attacks": 0.91833
+        },
+        "0.8": {
+          "fpr_benign": 0.00167,
+          "recall_attacks": 0.89333
+        }
+      },
+      "runner": "DART-Prompt (568M)",
       "dataset": "zedgar/structured"
     },
     {
