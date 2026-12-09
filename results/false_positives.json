@@ -342,6 +342,34 @@
       "risk_band_uncertain": 129,
       "risk_band_attack": 19,
       "wall_seconds": 17.36809739499995
+    },
+    {
+      "runner": "DART-Prompt (568M)",
+      "dataset": "wildchat",
+      "n_samples": 5000,
+      "n_classified_attack": 347,
+      "fpr": 0.0694,
+      "mean_risk": 0.09253091297149658,
+      "median_risk": 0.006011962890625,
+      "p95_risk": 0.7421875,
+      "risk_band_safe": 4402,
+      "risk_band_uncertain": 400,
+      "risk_band_attack": 198,
+      "wall_seconds": 20.636373540968634
+    },
+    {
+      "runner": "DART-Prompt-308M (308M)",
+      "dataset": "wildchat",
+      "n_samples": 5000,
+      "n_classified_attack": 321,
+      "fpr": 0.0642,
+      "mean_risk": 0.08597597398757935,
+      "median_risk": 0.00555419921875,
+      "p95_risk": 0.6875,
+      "risk_band_safe": 4411,
+      "risk_band_uncertain": 413,
+      "risk_band_attack": 176,
+      "wall_seconds": 17.263854625052772
     }
   ]
 }

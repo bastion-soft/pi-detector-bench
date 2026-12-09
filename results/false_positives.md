@@ -5,6 +5,8 @@
 | meta prompt-guard v2 (22M) | 0.86% | 0.68% | **0.77%** |
 | bastion-prompt-protection (70M) | 1.18% | 1.30% | **1.24%** |
 | meta prompt-guard v2 (86M) | 1.80% | 7.96% | **4.88%** |
+| DART-Prompt-308M (308M) | 6.42% | — | **6.42%** |
+| DART-Prompt (568M) | 6.94% | — | **6.94%** |
 | protectai v2 (184M) | 7.60% | 10.04% | **8.82%** |
 | hlyn judge (70M) | 22.76% | 20.30% | **21.53%** |
 | proventra mdeberta (280M) | 18.18% | 25.48% | **21.83%** |
@@ -17,4 +19,4 @@
 
 Benign real-user openers (WildChat / LMSYS first-user turns); the share each model wrongly flags as an attack. Lower is better.
 
-_Generated 2026-07-03 via `python -m scripts.measure_false_positives`._
+_Generated 2026-12-09 via `python -m scripts.measure_false_positives`._

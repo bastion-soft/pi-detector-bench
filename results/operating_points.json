@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-03T15:23:57Z",
+  "generated_at": "2026-12-09T18:46:32Z",
   "mode": "cross-benign",
   "tprs": [
     0.95,
@@ -14,6 +14,86 @@
     0.8
   ],
   "rows": [
+    {
+      "auc": 0.99267,
+      "eer": 0.03991,
+      "eer_threshold": 0.05469,
+      "n_attack": 1801,
+      "n_benign": 5000,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.07568,
+          "fpr_benign": 0.1894
+        },
+        "0.99": {
+          "threshold": 0.00668,
+          "fpr_benign": 0.4698
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.1196,
+          "recall_attacks": 0.91782
+        },
+        "0.45": {
+          "fpr_benign": 0.0728,
+          "recall_attacks": 0.88229
+        },
+        "0.5": {
+          "fpr_benign": 0.0694,
+          "recall_attacks": 0.87507
+        },
+        "0.55": {
+          "fpr_benign": 0.0648,
+          "recall_attacks": 0.86619
+        },
+        "0.8": {
+          "fpr_benign": 0.0446,
+          "recall_attacks": 0.79345
+        }
+      },
+      "runner": "DART-Prompt (568M)"
+    },
+    {
+      "auc": 0.99492,
+      "eer": 0.03279,
+      "eer_threshold": 0.04395,
+      "n_attack": 1801,
+      "n_benign": 5000,
+      "fpr_at_tpr": {
+        "0.95": {
+          "threshold": 0.08838,
+          "fpr_benign": 0.1722
+        },
+        "0.99": {
+          "threshold": 0.0108,
+          "fpr_benign": 0.3856
+        }
+      },
+      "threshold_sweep": {
+        "0.2": {
+          "fpr_benign": 0.1178,
+          "recall_attacks": 0.91505
+        },
+        "0.45": {
+          "fpr_benign": 0.0668,
+          "recall_attacks": 0.86841
+        },
+        "0.5": {
+          "fpr_benign": 0.0642,
+          "recall_attacks": 0.85952
+        },
+        "0.55": {
+          "fpr_benign": 0.06,
+          "recall_attacks": 0.85175
+        },
+        "0.8": {
+          "fpr_benign": 0.0404,
+          "recall_attacks": 0.78512
+        }
+      },
+      "runner": "DART-Prompt-308M (308M)"
+    },
     {
       "auc": 0.99077,
       "eer": 0.04741,

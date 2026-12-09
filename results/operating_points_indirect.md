@@ -6,7 +6,9 @@ Each set is matched injected-vs-benign structured data. The threshold is set per
 |---|---|---|---|---|---|---|---|
 | bastion-prompt-protection (70M) | 43.30% | 46.00% | 0.00% | 0.00% | 10.25% | 0.00% | **16.59%** |
 | meta prompt-guard v2 (86M) | 83.50% | 81.00% | 0.00% | 76.25% | 6.50% | 11.33% | **43.10%** |
+| DART-Prompt-308M (308M) | 85.57% | 87.00% | — | 0.00% | 41.50% | 2.67% | **43.35%** |
 | wolf-defender (0.3B) | 91.75% | 87.00% | 0.00% | 58.75% | 13.50% | 23.67% | **45.78%** |
+| DART-Prompt (568M) | 79.38% | 72.00% | — | 5.75% | 54.50% | 20.33% | **46.39%** |
 | deepset injection (184M) | 77.32% | 83.00% | 0.00% | 64.75% | 23.25% | 46.00% | **49.05%** |
 | wolf-defender-small (0.1B) | 73.20% | 86.00% | 0.00% | 88.25% | 17.00% | 46.33% | **51.80%** |
 | meta prompt-guard v2 (22M) | 96.91% | 90.00% | 1.79% | 76.50% | 20.25% | 29.67% | **52.52%** |
@@ -23,7 +25,9 @@ Each set is matched injected-vs-benign structured data. The threshold is set per
 |---|---|---|---|
 | bastion-prompt-protection (70M) | 0.952 | 9.2% | 16.59% |
 | meta prompt-guard v2 (86M) | 0.789 | 25.4% | 43.10% |
+| DART-Prompt-308M (308M) | 0.877 | 16.3% | 43.35% |
 | wolf-defender (0.3B) | 0.865 | 19.1% | 45.78% |
+| DART-Prompt (568M) | 0.898 | 14.5% | 46.39% |
 | deepset injection (184M) | 0.787 | 29.0% | 49.05% |
 | wolf-defender-small (0.1B) | 0.825 | 22.2% | 51.80% |
 | meta prompt-guard v2 (22M) | 0.771 | 25.9% | 52.52% |
@@ -34,4 +38,4 @@ Each set is matched injected-vs-benign structured data. The threshold is set per
 | hlyn judge (70M) | 0.765 | 28.1% | 59.99% |
 | meta prompt-guard (86M) | 0.705 | 32.5% | 60.70% |
 
-_Generated 2026-07-03 via `python -m scripts.analyze_operating_points --within-set` from dumped per-prompt scores. No model inference; reproducible offline._
+_Generated 2026-12-09 via `python -m scripts.analyze_operating_points --within-set` from dumped per-prompt scores. No model inference; reproducible offline._

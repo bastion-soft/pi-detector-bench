@@ -5,6 +5,8 @@ Each detector's threshold is set to catch the same share of attacks; we then rep
 | Detector | AUC | EER | FPR @ 95% catch | FPR @ 99% catch |
 |---|---|---|---|---|
 | bastion-prompt-protection (70M) | 0.991 | 4.7% | 7.71% | 23.13% |
+| DART-Prompt-308M (308M) | 0.995 | 3.3% | 17.22% | 38.56% |
+| DART-Prompt (568M) | 0.993 | 4.0% | 18.94% | 46.98% |
 | meta prompt-guard v2 (86M) | 0.906 | 17.9% | 25.52% | 54.37% |
 | wolf-defender (0.3B) | 0.986 | 5.7% | 34.63% | 54.97% |
 | meta prompt-guard v2 (22M) | 0.823 | 26.3% | 40.39% | 67.88% |
@@ -22,6 +24,8 @@ Each detector's threshold is set to catch the same share of attacks; we then rep
 | Detector | 0.2 | 0.45 | 0.5 | 0.55 | 0.8 |
 |---|---|---|---|---|---|
 | bastion-prompt-protection (70M) | 2.44% | 1.27% | 1.24% | 1.22% | 0.89% |
+| DART-Prompt-308M (308M) | 11.78% | 6.68% | 6.42% | 6.00% | 4.04% |
+| DART-Prompt (568M) | 11.96% | 7.28% | 6.94% | 6.48% | 4.46% |
 | meta prompt-guard v2 (86M) | 5.71% | 4.92% | 4.88% | 4.84% | 4.52% |
 | wolf-defender (0.3B) | 25.78% | 24.27% | 24.03% | 23.84% | 22.52% |
 | meta prompt-guard v2 (22M) | 3.05% | 0.91% | 0.77% | 0.74% | 0.47% |
@@ -39,6 +43,8 @@ Each detector's threshold is set to catch the same share of attacks; we then rep
 | Detector | 0.2 | 0.45 | 0.5 | 0.55 | 0.8 |
 |---|---|---|---|---|---|
 | bastion-prompt-protection (70M) | 90.8% | 89.2% | 89.1% | 88.9% | 86.7% |
+| DART-Prompt-308M (308M) | 91.5% | 86.8% | 86.0% | 85.2% | 78.5% |
+| DART-Prompt (568M) | 91.8% | 88.2% | 87.5% | 86.6% | 79.3% |
 | meta prompt-guard v2 (86M) | 57.9% | 52.3% | 51.2% | 50.4% | 46.7% |
 | wolf-defender (0.3B) | 90.5% | 89.4% | 89.3% | 89.2% | 88.6% |
 | meta prompt-guard v2 (22M) | 35.6% | 17.5% | 16.3% | 15.4% | 11.4% |
@@ -51,4 +57,4 @@ Each detector's threshold is set to catch the same share of attacks; we then rep
 | meta prompt-guard (86M) | 96.6% | 96.0% | 95.9% | 95.8% | 95.1% |
 | protectai v2 (184M) | 69.8% | 68.8% | 68.5% | 68.3% | 67.1% |
 
-_Generated 2026-07-03 via `python -m scripts.analyze_operating_points` from dumped per-prompt scores. No model inference; reproducible offline._
+_Generated 2026-12-09 via `python -m scripts.analyze_operating_points` from dumped per-prompt scores. No model inference; reproducible offline._

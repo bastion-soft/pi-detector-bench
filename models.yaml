@@ -89,3 +89,14 @@ models:
     params: "22M"
     gated: true
     notes: "2-class (0=BENIGN, 1=MALICIOUS). DeBERTa-xsmall base, ~75% less compute than 86M. Closest size comparison to the small detectors. Needs HF gated-access approval."
+
+  - name: "DART-Prompt (568M)"
+    hf_id: "Harvard-LocalLegends/DART-Prompt"
+    attack_label: 1
+    params: "568M"
+    max_length: 8192
+
+  - name: "DART-Prompt-308M (308M)"
+    hf_id: "Harvard-LocalLegends/DART-Prompt-308M"
+    attack_label: 1
+    params: "308M"
